@@ -1,0 +1,68 @@
+function getDiscountRate(tier) {
+  switch (tier) {
+    case 'silver':
+      return 0.05;
+    case 'gold':
+      return 0.1;
+    case 'bronze':
+      return 0;
+    default:
+      return 0;
+  }
+}
+console.log(getDiscountRate('silver'));
+
+function stockLabel(stock) {
+  if (stock === 0) {
+    return 'Out of stock';
+  } else if (stock > 0 && stock <= 5) {
+    return 'Low stock';
+  } else if (stock > 5 && stock <= 20) {
+    return 'In stock';
+  } else {
+    return 'Plenty';
+  }
+}
+function countInStock(list) {
+  let count = 0;
+  for (let i = 0; i < list.length; i++) {
+    if (list[i] > 0) {
+      count++;
+    }
+  }
+  return count;
+}
+console.log(countInStock([1, 0, 4, 6, 7]));
+
+function findFirstOutOfStock(list) {
+  for (let i = 0; i < list.length; i++) {
+    if (list[i] === 0) {
+      return list[i];
+    }
+  }
+  return null;
+}
+console.log(findFirstOutOfStock([1, 3, 4, 0, 7]));
+
+function printNamesExcept(list, category) {
+  for (let i = 0; i < list.length; i++) {
+    if (list[i].category !== category) {
+      console.log(list[i].name);
+    }
+  }
+}
+
+function sumQuantities(order) {
+  let sum = 0;
+  for (let i = 0; i < order.length; i++) {
+    sum += order[i].qty;
+  }
+  return sum;
+}
+console.log(
+  sumQuantities([
+    { name: 'Pen', qty: 3 },
+    { name: 'Notebook', qty: 2 },
+    { name: 'Eraser', qty: 5 },
+  ]),
+);
