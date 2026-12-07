@@ -169,3 +169,11 @@ function sumAll() {
   }
   return sum;
 }
+//console.log(sumAll(1, 2, 3, 4, 5));
+function repeat(fn, times) {
+  for (let i = 0; i < times; i++) {
+    fn();
+  }
+  return '';
+}
+//console.log(repeat(() => console.log('Hello'), 3));
