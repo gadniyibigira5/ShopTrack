@@ -84,4 +84,13 @@ function orderTotal(order, list) {
 
   return total;
 }
-
+function countdownStock(n){
+  while(n>=0){
+    if (n >= 1){
+      console.log(n);
+    }else{
+      console.log("Sold Out")
+    }
+    n--
+  }
+}
