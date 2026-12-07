@@ -162,3 +162,10 @@ function slugify(text) {
   let data = text.toLowerCase().trim().split(' ').join('-');
   return data;
 }
+function sumAll() {
+  let sum = 0;
+  for (let i = 0; i < arguments.length; i++) {
+    sum += arguments[i];
+  }
+  return sum;
+}
