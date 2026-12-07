@@ -114,4 +114,17 @@ function multiplicationTable(n) {
   }
 }
 
+function formatPrice(amount){
+  let str =String (amount);
+  let formatted="";
+  let count=0;
 
+  for(let i = str.length - 1; i >= 0; i--){
+    formatted=str[i]+ formatted;
+    count ++;
+
+    if(count % 3 === 0 && i !==0){
+      formatted=", "+ formatted;    }
+  }
+
+return "RWF " + formatted;}
