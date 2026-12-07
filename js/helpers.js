@@ -99,9 +99,19 @@ function askUntilValid() {
 
   do {
     var input = prompt("Enter a number between 1 and 10:");
-    num = Number(input); 
+    num = Number(input); // Convert the string from prompt() into a number
   } while (isNaN(num) || num < 1 || num > 10 || input === null || input.trim() === "");
 
   return num;
 }
-askUntilValid()
+function multiplicationTable(n) {
+  for (let i = 1; i <= n; i++) {
+    let row = "";
+    for (let j = 1; j <= n; j++) {
+      row += (i * j) + "\t";
+    }
+    console.log(row);
+  }
+}
+
+
