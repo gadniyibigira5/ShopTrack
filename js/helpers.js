@@ -77,54 +77,84 @@ function orderTotal(order, list) {
 
       if (item.id === product.id) {
         total += product.price * item.qty;
-        break; 
+        break;
       }
     }
   }
 
   return total;
 }
-function countdownStock(n){
-  while(n>=0){
-    if (n >= 1){
+function countdownStock(n) {
+  while (n >= 0) {
+    if (n >= 1) {
       console.log(n);
-    }else{
-      console.log("Sold Out")
+    } else {
+      console.log('Sold Out');
     }
-    n--
+    n--;
   }
 }
 function askUntilValid() {
   var num;
 
   do {
-    var input = prompt("Enter a number between 1 and 10:");
+    var input = prompt('Enter a number between 1 and 10:');
     num = Number(input); // Convert the string from prompt() into a number
-  } while (isNaN(num) || num < 1 || num > 10 || input === null || input.trim() === "");
+  } while (
+    isNaN(num) ||
+    num < 1 ||
+    num > 10 ||
+    input === null ||
+    input.trim() === ''
+  );
 
   return num;
 }
 function multiplicationTable(n) {
   for (let i = 1; i <= n; i++) {
-    let row = "";
+    let row = '';
     for (let j = 1; j <= n; j++) {
-      row += (i * j) + "\t";
+      row += i * j + '\t';
     }
     console.log(row);
   }
 }
 
-function formatPrice(amount){
-  let str =String (amount);
-  let formatted="";
-  let count=0;
+function formatPrice(amount) {
+  let str = String(amount);
+  let formatted = '';
+  let count = 0;
 
-  for(let i = str.length - 1; i >= 0; i--){
-    formatted=str[i]+ formatted;
-    count ++;
+  for (let i = str.length - 1; i >= 0; i--) {
+    formatted = str[i] + formatted;
+    count++;
 
-    if(count % 3 === 0 && i !==0){
-      formatted=", "+ formatted;    }
+    if (count % 3 === 0 && i !== 0) {
+      formatted = ', ' + formatted;
+    }
   }
 
-return "RWF " + formatted;}
+  return 'RWF ' + formatted;
+}
+function formatDate(dateString) {
+  let month = [
+    { 1: 'Jan' },
+    { 2: 'Feb' },
+    { 3: 'Mar' },
+    { 4: 'Apr' },
+    { 5: 'May' },
+    { 6: 'June' },
+    { 7: 'July' },
+    { 8: 'Aug' },
+    { 9: 'Sept' },
+    { 10: 'Oct' },
+    { 11: 'Nov' },
+    { 12: 'Dec' },
+  ];
+  let date = dateString.split('-');
+  let year = date[0];
+  let monthIndex = parseInt(date[1]);
+  let day = date[2];
+  let monthName = month.find((m) => m[monthIndex])[monthIndex];
+  return `${day} ${monthName} ${year}`;
+}
