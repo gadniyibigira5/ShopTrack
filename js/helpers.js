@@ -158,3 +158,7 @@ function formatDate(dateString) {
   let monthName = month.find((m) => m[monthIndex])[monthIndex];
   return `${day} ${monthName} ${year}`;
 }
+function slugify(text) {
+  let data = text.toLowerCase().trim().split(' ').join('-');
+  return data;
+}
