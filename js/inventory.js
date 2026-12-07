@@ -17,3 +17,8 @@ function findById(list, id){
     }
     return null;
 }
+function getNames(list){
+    let names=list.map(product=>product.name);
+    return names;
+    
+}
