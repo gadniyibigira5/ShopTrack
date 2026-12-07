@@ -177,3 +177,11 @@ function repeat(fn, times) {
   return '';
 }
 //console.log(repeat(() => console.log('Hello'), 3));
+function applyToEach(list, fn) {
+  let array = [];
+  for (let i = 0; i < list.length; i++) {
+    array.push(fn(list[i]));
+  }
+  return array;
+}
+//console.log(applyToEach([1, 2, 3, 4], (x) => x * 2));
