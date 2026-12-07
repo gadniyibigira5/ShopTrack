@@ -185,3 +185,10 @@ function applyToEach(list, fn) {
   return array;
 }
 //console.log(applyToEach([1, 2, 3, 4], (x) => x * 2));
+function createIdGenerator(prefix) {
+  var id = 0;
+  return function () {
+    id++;
+    return prefix + id;
+  };
+}
