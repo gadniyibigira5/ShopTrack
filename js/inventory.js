@@ -20,5 +20,9 @@ function findById(list, id){
 function getNames(list){
     let names=list.map(product=>product.name);
     return names;
-    
+
+}
+function totalInventoryValue(list){
+    let total=list.reduce((acc, product) => acc + (product.price * product.stock), 0);
+    return total;
 }
