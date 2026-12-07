@@ -66,3 +66,22 @@ console.log(
     { name: 'Eraser', qty: 5 },
   ]),
 );
+function orderTotal(order, list) {
+  var total = 0;
+
+  for (var i = 0; i < order.items.length; i++) {
+    var item = order.items[i];
+
+    for (var j = 0; j < list.length; j++) {
+      var product = list[j];
+
+      if (item.id === product.id) {
+        total += product.price * item.qty;
+        break; 
+      }
+    }
+  }
+
+  return total;
+}
+
