@@ -10,7 +10,7 @@ function getDiscountRate(tier) {
       return 0;
   }
 }
-console.log(getDiscountRate('silver'));
+//console.log(getDiscountRate('silver'));
 
 function stockLabel(stock) {
   if (stock === 0) {
@@ -32,7 +32,7 @@ function countInStock(list) {
   }
   return count;
 }
-console.log(countInStock([1, 0, 4, 6, 7]));
+//console.log(countInStock([1, 0, 4, 6, 7]));
 
 function findFirstOutOfStock(list) {
   for (let i = 0; i < list.length; i++) {
@@ -42,7 +42,7 @@ function findFirstOutOfStock(list) {
   }
   return null;
 }
-console.log(findFirstOutOfStock([1, 3, 4, 0, 7]));
+//console.log(findFirstOutOfStock([1, 3, 4, 0, 7]));
 
 function printNamesExcept(list, category) {
   for (let i = 0; i < list.length; i++) {
@@ -94,3 +94,14 @@ function countdownStock(n){
     n--
   }
 }
+function askUntilValid() {
+  var num;
+
+  do {
+    var input = prompt("Enter a number between 1 and 10:");
+    num = Number(input); 
+  } while (isNaN(num) || num < 1 || num > 10 || input === null || input.trim() === "");
+
+  return num;
+}
+askUntilValid()
