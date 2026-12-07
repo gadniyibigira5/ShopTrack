@@ -9,3 +9,11 @@ function getLowStock(list, threshold = 5){
     lowstock = list.filter(product => product.stock > 0 && product.stock <= threshold);
     return lowstock;
 }
+
+function findById(list, id){
+    let product=list.filter(product=>product.id===id);
+    if(product.length > 0){
+        return product[0];
+    }
+    return null;
+}
