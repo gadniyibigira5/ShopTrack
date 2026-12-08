@@ -186,9 +186,32 @@ function applyToEach(list, fn) {
 }
 //console.log(applyToEach([1, 2, 3, 4], (x) => x * 2));
 function createIdGenerator(prefix) {
-  var id = 0;
+  var count = 5;
+
   return function () {
-    id++;
-    return prefix + id;
+    count++;
+    var formattedNumber = String(count).padStart(3, '0');
+    return prefix + formattedNumber;
+  };
+}
+
+var nextOrderId = createIdGenerator('O');
+nextOrderId();
+nextOrderId();
+
+function makeCounter() {
+  var count = 0;
+  return {
+    increment: function () {
+      count++;
+      return count;
+    },
+    decrement: function () {
+      count--;
+      return count;
+    },
+    getValue: function () {
+      return count;
+    },
   };
 }
