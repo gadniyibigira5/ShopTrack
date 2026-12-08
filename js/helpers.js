@@ -215,3 +215,16 @@ function makeCounter() {
     },
   };
 }
+
+function once(fn) {
+  var called = false;
+  var result;
+  return function () {
+    if (!called) {
+      called = true;
+      result = fn.apply(this, arguments);
+    }
+    return result;
+  };
+}
+console.log(once(() => console.log('Hello'))());
